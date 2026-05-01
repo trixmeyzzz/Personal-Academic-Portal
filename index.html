@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Personal Academic Portal</title>
+    
+    <!-- PWA META -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Academic Portal">
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,...">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="logo-large">📚 PAP</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+        <p class="loading-text">Loading Academic Portal...</p>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="appContainer" class="app-container">
+        <!-- AUTHENTICATION SCREEN -->
+        <div id="authScreen" class="auth-container">
+            <div class="logo">📚 PAP</div>
+            <h2 id="authTitle" class="auth-title">Welcome to Personal Academic Portal</h2>
+            
+            <!-- LOGIN FORM -->
+            <div id="loginForm">
+                <div class="form-group">
+                    <label>👤 Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label>🔒 Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" onclick="handleLogin()">🚀 Sign In</button>
+                <p>New student? <a href="#" class="toggle-link" onclick="showRegister()">Create Account</a></p>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div id="registerForm" class="form-hidden">
+                <div class="form-group">
+                    <label>👤 Username</label>
+                    <input type="text" id="registerUsername" placeholder="Choose username">
+                </div>
+                <div class="form-group">
+                    <label>🔒 Password</label>
+                    <input type="password" id="registerPassword" placeholder="Choose password">
+                </div>
+                <button class="btn btn-primary" onclick="handleRegister()">✅ Create Account</button>
+                <p>Have account? <a href="#" class="toggle-link" onclick="showLogin()">Sign In</a></p>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="dashboard hidden">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="header-content">
+                    <h1>📚 Academic Portal</h1>
+                    <div class="header-actions">
+                        <span class="user-welcome">Welcome back, <span id="currentUser"></span>! 👋</span>
+                        <button class="logout-btn" onclick="logoutApp()">↩️ Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- NAVIGATION -->
+            <nav class="nav-bar">
+                <button class="nav-btn active" data-section="overview" onclick="showSection('overview')">📊 Overview</button>
+                <button class="nav-btn" data-section="subjects" onclick="showSection('subjects')">📚 Subjects</button>
+                <button class="nav-btn" data-section="progress" onclick="showSection('progress')">📈 Progress</button>
+            </nav>
+
+            <!-- MAIN CONTENT -->
+            <main class="content">
+                <!-- OVERVIEW SECTION -->
+                <section id="overviewSection" class="section active">
+                    <h2 class="section-title">📈 Your Academic Summary</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalSubjects">9</div>
+                            <div class="stat-label">Total Subjects</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completedPrelims">3</div>
+                            <div class="stat-label">Prelims Done</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="avgProgress">52%</div>
+                            <div class="stat-label">Overall Progress</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SUBJECTS SECTION -->
+                <section id="subjectsSection" class="section">
+                    <h2 class="section-title">📚 All Subjects Progress</h2>
+                    <div id="subjectsGrid" class="subjects-grid"></div>
+                </section>
+
+               <!-- PROGRESS SECTION - ALL 0% -->
+<section id="progressSection" class="section">
+    <h2 class="section-title">📊 Detailed Analytics</h2>
+    <div class="analytics-grid">
+        <div class="analytics-card">
+            <h3>📋 Progress by Term</h3>
+            <div class="term-stats">
+                <div class="term-stat">
+                    <div class="term-number pending">0%</div>
+                    <div>Prelims</div>
+                </div>
+                <div class="term-stat">
+                    <div class="term-number pending">0%</div>
+                    <div>Midterms</div>
+                </div>
+                <div class="term-stat">
+                    <div class="term-number pending">0%</div>
+                    <div>Finals</div>
+                </div>
+            </div>
+        </div>
+        <div class="analytics-card">
+            <h3>📊 All Subjects Pending</h3>
+            <ul class="top-subjects">
+                <li>Digital Logic Design <span>0%</span></li>
+                <li>Web Systems <span>0%</span></li>
+                <li>Database Systems <span>0%</span></li>
+                <li>PATHFIT <span>0%</span></li>
+                <li>Networking <span>0%</span></li>
+                <li>Object-Oriented Programming <span>0%</span></li>
+                <li>Platform Technologies <span>0%</span></li>
+                <li>Human-Computer Interaction <span>0%</span></li>
+                <li>Entrepreneurial Mind <span>0%</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
